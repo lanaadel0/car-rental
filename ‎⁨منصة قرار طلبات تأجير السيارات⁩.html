@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منصة قرار طلبات تأجير السيارات</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b2430;--mu:#5d6b7c;--bd:#dde2e8;--ac:#1f5fbf;
+--ok:#1a7f4b;--okb:#e3f4ea;--rv:#a86400;--rvb:#fff1d6;--no:#b3261e;--nob:#fde8e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--card:#1b222b;--tx:#e8edf3;--mu:#9aa8b8;--bd:#2f3946;--ac:#6ea3f2;--ok:#5fd394;--okb:#12301f;--rv:#f0b955;--rvb:#33270d;--no:#ff8a80;--nob:#3a1815}}
+:root[data-theme="dark"]{--bg:#12161c;--card:#1b222b;--tx:#e8edf3;--mu:#9aa8b8;--bd:#2f3946;--ac:#6ea3f2;--ok:#5fd394;--okb:#12301f;--rv:#f0b955;--rvb:#33270d;--no:#ff8a80;--nob:#3a1815}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;line-height:1.7}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.4rem;margin:0 0 4px}
+.sub{color:var(--mu);margin:0 0 18px;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:16px}
+h2{font-size:1.05rem;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+select,input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);padding:6px 14px}
+button:hover{border-color:var(--ac)}
+#res{border-radius:14px;padding:18px;text-align:center;border:2px solid}
+#res .big{font-size:1.7rem;font-weight:700}
+#res small{display:block;margin-top:4px}
+.ok{background:var(--okb);color:var(--ok);border-color:var(--ok)}
+.rv{background:var(--rvb);color:var(--rv);border-color:var(--rv)}
+.no{background:var(--nob);color:var(--no);border-color:var(--no)}
+#why{margin-top:12px;background:var(--ac);color:#fff;border-color:var(--ac);width:100%;border-radius:10px;padding:10px}
+#xai{display:none;margin-top:12px}
+#xai.show{display:block}
+ul{margin:8px 0;padding-inline-start:20px}
+li.hit{font-weight:600}
+li.skip{color:var(--mu)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.85rem}
+th,td{border:1px solid var(--bd);padding:6px 8px;text-align:center}
+th{background:var(--bg)}
+tr.on td{background:var(--rvb);font-weight:700}
+.note{color:var(--mu);font-size:.8rem}
+[hidden]{display:none!important}
+.row{display:flex;gap:8px;margin-top:12px}
+.row button{flex:1}
+.row #why{margin-top:0}
+#tb{background:var(--bg);color:var(--ac);border-color:var(--ac);border-radius:10px;padding:10px}
+#tbox{margin-top:14px}
+.req{color:var(--no);font-weight:700}
+.err{color:var(--no);font-weight:600;margin:10px 0 0}
+.bad{border-color:var(--no)!important}
+#go{margin-top:16px;width:100%;background:var(--ac);color:#fff;border-color:var(--ac);border-radius:10px;padding:12px;font-weight:700}
+summary{cursor:pointer;font-weight:700;font-size:1.05rem;margin-bottom:10px}
+main{max-width:800px;counter-reset:s}
+body{background:radial-gradient(900px 320px at 50% -80px,color-mix(in srgb,var(--ac) 20%,transparent),transparent),var(--bg)}
+.hero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#2a6fd6,#0e3a7a);color:#fff;border-radius:22px;padding:22px 24px;margin-bottom:18px;box-shadow:0 12px 32px rgba(14,58,122,.3)}
+.hero h1{font-size:1.4rem;margin:0;line-height:1.4}
+.hero .sub{color:rgba(255,255,255,.88);margin:4px 0 0;font-size:.92rem}
+.logo{font-size:2rem;background:rgba(255,255,255,.18);width:58px;height:58px;border-radius:18px;display:grid;place-items:center;flex:none}
+.card{border-radius:20px;padding:22px;box-shadow:0 4px 18px rgba(20,30,50,.08);animation:up .4s ease both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+section.card>h2{display:flex;align-items:center;gap:10px;font-size:1.12rem;margin-bottom:14px}
+section.card>h2::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:.88rem;flex:none}
+label{color:var(--mu);font-size:.85rem}
+input,select{border-width:1.5px;border-radius:12px;padding:12px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 22%,transparent)}
+.chips button{background:color-mix(in srgb,var(--ac) 11%,transparent);border-color:transparent;color:var(--ac);font-size:.85rem;font-weight:600;transition:transform .15s}
+.chips button:hover{transform:translateY(-2px)}
+#go{background:linear-gradient(135deg,#2a6fd6,#0e3a7a);border:0;border-radius:14px;padding:15px;font-size:1.08rem;box-shadow:0 8px 20px rgba(31,95,191,.35);transition:transform .15s,box-shadow .15s}
+#go:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(31,95,191,.4)}
+#res{border-width:1.5px;border-radius:18px;padding:26px 18px;animation:up .35s ease both}
+#res::before{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 10px;border-radius:50%;background:currentColor;font-size:1.7rem}
+#res.ok::before{content:"✓"}#res.rv::before{content:"!"}#res.no::before{content:"✕"}
+#res::before{-webkit-text-fill-color:var(--card);color:inherit}
+#res .big{font-size:1.9rem}
+#res small{opacity:.9;font-size:.85rem}
+#why,#tb{border-radius:12px}
+#xai{background:var(--bg);border-radius:14px;padding:14px 16px}
+#xai h2{font-size:1rem;margin:0 0 6px}
+table{border-radius:12px;overflow:hidden}
+th,td{border-color:var(--bd)}
+th{background:color-mix(in srgb,var(--ac) 14%,var(--card))}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--bd) 22%,transparent)}
+tr.on td{background:var(--rvb)!important;box-shadow:inset 0 0 0 1px var(--rv)}
+#xai{padding:16px}
+.xh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.xt{font-weight:700;font-size:1.05rem}
+.xb{background:var(--ac);color:#fff;border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:600}
+.why{border-radius:12px;padding:12px 14px;border-inline-start:5px solid;line-height:1.8}
+.why.ok{background:var(--okb);color:var(--tx);border-color:var(--ok)}
+.why.rv{background:var(--rvb);color:var(--tx);border-color:var(--rv)}
+.why.no{background:var(--nob);color:var(--tx);border-color:var(--no)}
+.xs{font-weight:600;color:var(--mu);font-size:.85rem;margin:14px 0 8px}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.ci{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1.5px solid var(--bd);border-radius:12px;padding:10px 12px}
+.ci.hit{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.ci.skip{opacity:.75}
+.ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:.8rem;background:var(--bd);color:var(--mu)}
+.ci.hit .ic{background:var(--ac);color:#fff}
+.cn{font-size:.78rem;color:var(--mu)}
+.cv{font-weight:700}
+.ct{font-size:.75rem;color:var(--mu)}
+.ci.hit .ct{color:var(--ac);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><div><h1>منصة قرار طلبات تأجير السيارات</h1><p class="sub">أدخل بيانات الطلب، ثم اضغط «اعرض القرار» لتحصل على القرار مع شرح سببه.</p></div></header>
+
+<section class="card">
+<h2>بيانات الطلب</h2>
+<p class="note"><span class="req">*</span> حقل إلزامي. لا تُحفظ البيانات المدخلة ولا تُرسل لأي جهة.</p>
+<div class="grid">
+<div><label for="nm">اسم المستأجر <span class="req">*</span></label><input id="nm" type="text" autocomplete="off"></div>
+<div><label for="nid">رقم الهوية <span class="req">*</span></label><input id="nid" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="10 أرقام"></div>
+<div><label for="lic">رخصة القيادة سارية؟ <span class="req">*</span></label><select id="lic"><option value="">اختر...</option><option value="yes">نعم</option><option value="no">لا</option></select></div>
+<div><label for="age">عمر المستأجر <span class="req">*</span></label><select id="age"><option value="">اختر...</option><option value="ge">21 فأكثر</option><option value="lt">أقل من 21</option></select></div>
+<div><label for="ten">مدة حيازة الرخصة <span class="req">*</span></label><select id="ten"><option value="">اختر...</option><option value="ge">سنة فأكثر</option><option value="lt">أقل من سنة</option></select></div>
+<div><label for="dep">توفر مبلغ التأمين (الوديعة) <span class="req">*</span></label><select id="dep"><option value="">اختر...</option><option value="yes">نعم</option><option value="no">لا</option></select></div>
+<div><label for="cls">فئة السيارة المطلوبة <span class="req">*</span></label><select id="cls"><option value="">اختر...</option><option value="eco">اقتصادية</option><option value="nor">عادية</option><option value="lux">فاخرة</option></select></div>
+</div>
+<p style="margin:14px 0 6px;font-weight:600;font-size:.9rem">حالات تجريبية جاهزة</p>
+<div class="chips" id="chips"></div>
+<button id="go" type="button">اعرض القرار</button>
+<p id="err" class="err" hidden></p>
+</section>
+
+<section class="card" id="out" hidden>
+<h2>القرار</h2>
+<div id="res" role="status" aria-live="polite"></div>
+<div class="row"><button id="why" type="button">لماذا هذا القرار؟ (اشرح)</button><button id="tb" type="button">الجدول المختصر</button></div>
+<div id="xai"></div>
+<div id="tbox" hidden>
+<h2>جدول القرارات المختصر (7 قواعد)</h2>
+<div class="scroll"><table id="tbl"></table></div>
+<p class="note">الرمز (-) يعني أن الشرط غير مؤثر في القاعدة. الحدان 21 سنة وسنة واحدة افتراضان تعليميان لأغراض دراسة الحالة، وليسا سياسة شركة فعلية.</p>
+</div>
+</section>
+
+</main>
+<script>
+var L={lic:{yes:"سارية",no:"غير سارية"},age:{ge:"21 فأكثر",lt:"أقل من 21"},ten:{ge:"سنة فأكثر",lt:"أقل من سنة"},dep:{yes:"متوفر",no:"غير متوفر"},cls:{eco:"اقتصادية",nor:"عادية",lux:"فاخرة"}};
+var N={lic:"رخصة القيادة",age:"عمر المستأجر",ten:"مدة حيازة الرخصة",dep:"مبلغ التأمين",cls:"فئة السيارة"};
+var K=["lic","age","ten","dep","cls"];
+var D={acc:["ok","قبول"],rev:["rv","مراجعة يدوية"],rej:["no","رفض"]};
+var R=[
+{c:{lic:"no"},r:"rej",t:"الرخصة غير سارية، وهو شرط قاطع يؤدي إلى الرفض مباشرة."},
+{c:{lic:"yes",age:"lt"},r:"rej",t:"عمر المستأجر أقل من 21 سنة، وهو شرط قاطع يؤدي إلى الرفض."},
+{c:{lic:"yes",age:"ge",dep:"no"},r:"rej",t:"مبلغ التأمين غير متوفر، وعدم توفره يؤدي إلى الرفض."},
+{c:{lic:"yes",age:"ge",ten:"lt",dep:"yes",cls:"lux"},r:"rej",t:"الرخصة حديثة (أقل من سنة) والسيارة فاخرة، فيُرفض الطلب في هذه الفئة."},
+{c:{lic:"yes",age:"ge",ten:"lt",dep:"yes",cls:"nor"},r:"rev",t:"حالة حدّية: رخصة حديثة مع سيارة عادية، فيُحال الطلب إلى الموظف المختص ليقرر."},
+{c:{lic:"yes",age:"ge",ten:"lt",dep:"yes",cls:"eco"},r:"acc",t:"الشروط الأساسية مستوفاة، والرخصة الحديثة مقبولة في الفئة الاقتصادية."},
+{c:{lic:"yes",age:"ge",ten:"ge",dep:"yes"},r:"acc",t:"الشروط الأساسية مستوفاة والرخصة مضى عليها سنة فأكثر، فيُقبل الطلب في أي فئة."}
+];
+var $=function(i){return document.getElementById(i)};
+var cur=0;
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function get(){var s={};K.forEach(function(k){s[k]=$(k).value});return s}
+function match(s){for(var i=0;i<R.length;i++){var ok=true;for(var k in R[i].c){if(R[i].c[k]!==s[k]){ok=false;break}}if(ok)return i}return -1}
+function run(){
+var s=get(),i=match(s),r=R[i],d=D[r.r];cur=i;
+var e=$("res");e.className=d[0];
+e.innerHTML='<div class="big">'+d[1]+'</div><small>القاعدة المطبقة: رقم '+(i+1)+'</small><small>مقدم الطلب: '+esc($("nm").value.trim())+' — رقم الهوية: '+esc($("nid").value.trim())+'</small>';
+var h='<div class="xh"><span class="xt">شرح القرار</span><span class="xb">القاعدة '+(i+1)+'</span></div><div class="why '+d[0]+'"><b>السبب:</b> '+r.t+'</div><div class="xs">الشروط التي فُحصت</div><div class="cg">';
+K.forEach(function(k){
+var u=r.c[k]!==undefined;
+h+='<div class="ci '+(u?'hit':'skip')+'"><span class="ic">'+(u?'✓':'–')+'</span><div><div class="cn">'+N[k]+'</div><div class="cv">'+L[k][s[k]]+'</div><div class="ct">'+(u?'مؤثر في القاعدة':'غير مؤثر في هذه القاعدة')+'</div></div></div>';});
+h+='</div><p class="note">يعتمد الشرح على جدول القرار نفسه، فهو يعرض القاعدة المنطبقة وشروطها فقط.</p>';
+$("xai").innerHTML=h;
+var rows=document.querySelectorAll("#tbl tr[data-r]");
+rows.forEach(function(tr){tr.className=(+tr.getAttribute("data-r")===i)?"on":""});
+}
+(function build(){
+var t='<tr><th>القاعدة</th>'+K.map(function(k){return'<th>'+N[k]+'</th>'}).join('')+'<th>القرار</th></tr>';
+R.forEach(function(r,i){
+t+='<tr data-r="'+i+'"><td>'+(i+1)+'</td>'+K.map(function(k){return'<td>'+(r.c[k]!==undefined?L[k][r.c[k]]:'-')+'</td>'}).join('')+'<td>'+D[r.r][1]+'</td></tr>';});
+$("tbl").innerHTML=t;
+var S=[["مستوفٍ كل شيء",{lic:"yes",age:"ge",ten:"ge",dep:"yes",cls:"lux"}],["رخصة غير سارية",{lic:"no",age:"ge",ten:"ge",dep:"yes",cls:"eco"}],["رخصة حديثة + عادية",{lic:"yes",age:"ge",ten:"lt",dep:"yes",cls:"nor"}],["رخصة حديثة + فاخرة",{lic:"yes",age:"ge",ten:"lt",dep:"yes",cls:"lux"}],["بدون وديعة",{lic:"yes",age:"ge",ten:"ge",dep:"no",cls:"eco"}],["أقل من 21",{lic:"yes",age:"lt",ten:"lt",dep:"yes",cls:"eco"}]];
+S.forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x[0];b.onclick=function(){K.forEach(function(k){$(k).value=x[1][k]});hideOut()};$("chips").appendChild(b)});
+["nm","nid"].concat(K).forEach(function(k){$(k).addEventListener("input",hideOut);$(k).addEventListener("change",hideOut)});
+$("why").onclick=function(){var x=$("xai");x.classList.toggle("show");this.textContent=x.classList.contains("show")?"إخفاء الشرح":"لماذا هذا القرار؟ (اشرح)"};
+function hideOut(){$("out").hidden=true}
+$("tb").onclick=function(){var b=$("tbox");b.hidden=!b.hidden;this.textContent=b.hidden?"الجدول المختصر":"إخفاء الجدول"};
+$("go").onclick=function(){var bad=[],nm=$("nm").value.trim(),id=$("nid").value.trim(),er=$("err");
+["nm","nid"].concat(K).forEach(function(k){$(k).classList.remove("bad")});
+if(!nm)bad.push("nm");if(!/^\d{10}$/.test(id))bad.push("nid");K.forEach(function(k){if(!$(k).value)bad.push(k)});
+if(bad.length){bad.forEach(function(k){$(k).classList.add("bad")});er.textContent="يرجى تعبئة جميع الحقول الإلزامية (*)، ويجب أن يتكون رقم الهوية من 10 أرقام.";er.hidden=false;$("out").hidden=true;return}
+er.hidden=true;run();$("out").hidden=false;$("tbox").hidden=true;$("tb").textContent="الجدول المختصر";$("xai").classList.remove("show");$("why").textContent="لماذا هذا القرار؟ (اشرح)"};
+})();
+</script>
+</body>
+</html>
